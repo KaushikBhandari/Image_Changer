@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Changer</title>
+    <style>
+        body{
+            align-items: center;
+            justify-content: center;
+            align-content: center;
+        }
+
+        .image-container img{
+            border: 2px solid blue;
+            border-radius: 2px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Image Changer</h1>
+    <div class="image-container">
+        <img src="https://cdn.pixabay.com/photo/2021/08/12/05/19/cathedral-6539937_1280.jpg">
+        <h3>London</h3>
+    </div>
+    <script>
+        let img = document.querySelector('img')
+        let h3 = document.querySelector('h3')
+
+        let preSrc = img.src
+        let preText = h3.innerText
+
+        img.addEventListener('mouseover', ()=>{
+            img.src = 'https://cdn.pixabay.com/photo/2017/01/03/22/00/tower-1950742_960_720.jpg'
+            h3.innerText = 'Paris'
+            img.style.border = '2px solid yellow'
+        })
+
+        img.addEventListener('mouseleave', ()=>{
+            img.src = preSrc
+            h3.innerText = preText
+            img.style.border = '2px solid blue'
+        })
+
+</script>
+</body>
+</html>
